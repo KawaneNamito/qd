@@ -1,8 +1,8 @@
 # qd : quick dictionary
 
-`qd`はLLMを利用したCLIの辞書ツールです。
+`qd`はLLMを利用した対話型CLI辞書ツールです。
 
-従来のCLI辞書ツールでは単語のみを調べることが中心でしたが、`qd`では単語・イディオムと文章の両方を扱えます。
+一度起動しておけば、同じターミナルセッションの中で単語、イディオム、文章を続けて調べられます。
 
 - 単語・イディオム: 意味、発音、用例、類語、使い方
 - 文章: 翻訳、語彙・イディオム、元の文章の構文解析
@@ -21,14 +21,14 @@ cargo build --release
 
 ```sh
 ./target/release/qd init
+./target/release/qd
 ```
 
 開発中は以下のように実行できます。
 
 ```sh
 cargo run -- init
-cargo run -- underlying
-cargo run -- "Waits for the associated thread to finish."
+cargo run
 ```
 
 ## 使い方
@@ -75,7 +75,27 @@ $XDG_CONFIG_HOME/qd/config.json
 
 このファイルにはAPIキーが含まれるため、Gitにコミットしないでください。
 
-### 通常実行
+### 対話モード
+
+メインの使い方は対話モードです。
+
+```sh
+qd
+```
+
+`qd` プロンプトに語句または文章を入力すると、その場で回答が表示され、続けて次の入力を待ちます。
+
+```text
+qd · underlying
+qd · take off
+qd · Waits for the associated thread to finish.
+```
+
+空入力、`exit`、`quit`、`:q` で終了できます。
+
+### 単発実行
+
+シェルから一度だけ調べたい場合は、引数として語句または文章を渡します。
 
 単語やイディオムを調べます。
 
@@ -98,16 +118,6 @@ qd "Waits for the associated thread to finish."
 
 構文解析の対象は翻訳後の文章ではなく、入力した元の文章です。
 
-### 対話モード
-
-引数なしで起動すると対話モードが開きます。
-
-```sh
-qd
-```
-
-対話モードでは語句または文章を入力するたびに回答が表示されます。空入力、`exit`、`quit`、`:q` で終了できます。
-
 ## 対応Provider
 
 | Provider | 設定値 |
@@ -119,6 +129,9 @@ qd
 ## 開発
 
 ```sh
+cargo run -- init
+cargo run
+cargo run -- underlying
 cargo test
 cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --check

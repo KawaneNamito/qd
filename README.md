@@ -1,8 +1,8 @@
 # qd: quick dictionary
 
-`qd` is an LLM-powered CLI dictionary and translation helper.
+`qd` is an LLM-powered interactive CLI dictionary and translation helper.
 
-It can handle both short dictionary lookups and full sentence analysis:
+Start it once, then look up words, idioms, and sentences from the same terminal session:
 
 - Words and idioms: meaning, pronunciation, examples, synonyms, and usage notes
 - Sentences: translation, vocabulary/idioms, and source-sentence syntax analysis
@@ -21,14 +21,14 @@ Run the generated binary:
 
 ```sh
 ./target/release/qd init
+./target/release/qd
 ```
 
 During development:
 
 ```sh
 cargo run -- init
-cargo run -- underlying
-cargo run -- "Waits for the associated thread to finish."
+cargo run
 ```
 
 ## Configuration
@@ -79,7 +79,27 @@ Example:
 
 Do not commit this file. It contains your API key.
 
-## Usage
+## Interactive Usage
+
+The main workflow is interactive mode:
+
+```sh
+qd
+```
+
+Enter a word, idiom, or sentence at the `qd` prompt. Each answer is rendered immediately, then the prompt returns for the next lookup.
+
+```text
+qd · underlying
+qd · take off
+qd · Waits for the associated thread to finish.
+```
+
+Exit interactive mode with an empty input, `exit`, `quit`, or `:q`.
+
+## One-Off Usage
+
+For quick shell commands, pass the lookup text as arguments.
 
 Look up a word or idiom:
 
@@ -93,14 +113,6 @@ Translate and analyze a sentence:
 ```sh
 qd "Waits for the associated thread to finish."
 ```
-
-Start interactive mode:
-
-```sh
-qd
-```
-
-In interactive mode, enter a word, idiom, or sentence at the `qd` prompt. Each answer is rendered immediately. Exit with an empty input, `exit`, `quit`, or `:q`.
 
 ## Output Shape
 
@@ -131,6 +143,9 @@ The syntax analysis targets the original sentence, not the translated sentence.
 ## Development
 
 ```sh
+cargo run -- init
+cargo run
+cargo run -- underlying
 cargo test
 cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --check
